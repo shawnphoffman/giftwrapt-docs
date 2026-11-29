@@ -98,6 +98,16 @@ Pre-commit hooks run `lint-staged` (Prettier + ESLint on staged files). Commitli
 
 `release-please` watches `main` and opens a PR with the next version bump and `CHANGELOG.md` entry derived from commit messages. Merging that PR tags a release and triggers the GHCR image publish (`ghcr.io/shawnphoffman/giftwrapt:vX.Y.Z` plus `:latest`).
 
+To close an issue when the fix ships, rather than when the commit lands on `main`, add a `Closes-on-release` trailer to the commit:
+
+```text
+fix(auth): sign out of the identity provider when a Logout URL is set
+
+Closes-on-release: #117
+```
+
+After each release, the `close-released-issues` job looks through the commits since the previous tag, comments "Released in vX.Y.Z" with a link on each issue named this way, and closes it. Several issues can share one line (`#117, #118`). Don't use GitHub's own `Fixes #117` or `Closes #117` for this: those close the issue as soon as the commit is pushed.
+
 ## Security Model: CSRF and Server Functions
 
 State-changing TanStack server functions and route handlers should always use `method: 'POST'`. The CSRF posture for those calls relies entirely on the auth cookie's `SameSite=Lax` attribute (better-auth default, set in `src/lib/auth.ts`):
