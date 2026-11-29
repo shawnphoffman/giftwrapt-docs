@@ -82,6 +82,8 @@ All configured at **Admin > Scraping**. Secret fields are encrypted at rest in `
 
 HTML responses go through the built-in extractor; structured ones are used as returned. You can add multiple entries of the same type (e.g. two Browserless instances) and drag to reorder within a tier.
 
+A `scrapfly` entry has an optional **Proxy Country** (a two-letter code such as `us`), sent to ScrapFly as `country`. Set it to the country you shop in. Left empty, ScrapFly picks the proxy location, and stores like Amazon then show that country's page: often no price when the item doesn't ship there, or a price in the local currency.
+
 A `custom-http` entry is called as `GET <endpoint>?url=<encoded URL>` with your custom headers. In JSON mode it must answer within the per-provider timeout with this shape (unknown fields are ignored, every field is optional):
 
 ```jsonc
