@@ -31,10 +31,19 @@ Admins can wire up any OpenID Connect provider (Authentik, Authelia, Keycloak, G
 - **Authorization URL + Token URL** (alternative) - explicit endpoints if your provider doesn't expose discovery.
 - **Client ID** and **Client Secret**.
 - **Scopes** - defaults to `openid email profile`.
+- **Logout URL** (optional) - your provider's end-session endpoint. See [Signing Out of the Provider](#signing-out-of-the-provider).
 
 OIDC config is loaded once at server startup. Saving changes in the admin form requires a server restart to take effect, the same as Audiobookshelf and other better-auth-based apps.
 
 If the config is invalid at boot, GiftWrapt logs a warning and falls back to email + password only. Operators can still sign in, fix the config, and restart.
+
+### Signing Out of the Provider
+
+Signing out of GiftWrapt ends the GiftWrapt session only. Your identity provider keeps its own session, so the next click on the OIDC button signs straight back in without asking. On a shared device, set **Logout URL** to the provider's end-session endpoint (for Authentik, `https://auth.example.com/application/o/<slug>/end-session/`), so signing out ends both.
+
+With it set, someone who has an OIDC account is sent to that URL after signing out, with their ID token, the client ID, and `post_logout_redirect_uri` set to your GiftWrapt `/sign-in` page. Add that address (for example `https://gifts.example.com/sign-in`) to the client's allowed post-logout redirect URIs at the provider, or the provider won't send them back. People without an OIDC account sign out as before.
+
+This is web only. The iOS app doesn't sign anyone out of the provider.
 
 ### Password Sign-In for Admins Only
 
