@@ -155,7 +155,7 @@ Every tool an assistant can call, generated from the server itself. "Reads" tool
 | `update_item_group` | Changes | Change a group’s type, name, or priority. An "or" group means pick one of these (once any is claimed the rest lock); an "order" group means buy them in sequence. Items in a group share the group’s priority. |
 | `update_list` | Changes | Rename, describe, re-type, archive (is_active false), or change the privacy of a list the user owns or can edit. Changing a list to or from giftideas clears its target; todo lists cannot change type. |
 | `update_off_list_gift` | Changes | Edit the description, cost, notes, tracking number, or URL of one of the user’s off-list gifts. |
-| `use_gift_idea` | Changes (destructive) | Turn one of the user’s gift ideas for a person into an off-list gift on that person’s list (the idea is removed from the ideas list). Ideas come from get_wishlist’s myGiftIdeas. |
+| `use_gift_idea` | Changes (destructive) | Turn one of the user’s gift ideas for a person into an off-list gift on that person’s list (the idea is removed from the ideas list). Ideas come from get_wishlist’s myGiftIdeas. Group rules apply: using one idea in a pick-one group archives the rest of that group, and an in-order group’s ideas must be used in order. |
 {/* mcp-tools:end */}
 
 </details>
